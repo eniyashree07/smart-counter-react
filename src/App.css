@@ -1,0 +1,261 @@
+/* ─── Background ─── */
+.luxury-bg {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, #111833 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, #0d1225 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, #0f1628 0%, transparent 60%),
+    #080b16;
+  overflow: hidden;
+}
+
+/* ─── Ambient Gold Glow ─── */
+.ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(191, 155, 81, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.card:hover ~ .ambient-glow,
+.luxury-bg:hover .ambient-glow {
+  background: radial-gradient(circle, rgba(191, 155, 81, 0.11) 0%, transparent 70%);
+}
+
+/* ─── Card ─── */
+.card {
+  position: relative;
+  width: 460px;
+  max-width: calc(100vw - 48px);
+  padding: 48px 40px 40px;
+  border-radius: 28px;
+  background: rgba(14, 18, 36, 0.65);
+  border: 1px solid rgba(191, 155, 81, 0.18);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.45),
+    0 0 80px rgba(191, 155, 81, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  text-align: center;
+  animation: cardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ─── Card Text ─── */
+.card-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: rgba(191, 155, 81, 0.7);
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.2px;
+  margin-bottom: 36px;
+}
+
+/* ─── Counter Display ─── */
+.counter-section {
+  margin-bottom: 40px;
+}
+
+.counter-value {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 96px;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 4px;
+  line-height: 1;
+  margin-bottom: 12px;
+  text-shadow: 0 0 40px rgba(191, 155, 81, 0.15);
+  animation: valuePop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes valuePop {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.counter-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  color: rgba(191, 155, 81, 0.5);
+  text-transform: uppercase;
+}
+
+/* ─── Button Group ─── */
+.button-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ─── Base Button ─── */
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 22px;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+  position: relative;
+  outline: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0px) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* ─── Increase Button ─── */
+.btn-increase {
+  background: linear-gradient(135deg, #bf9b51 0%, #d4b06a 50%, #bf9b51 100%);
+  color: #0a0e1a;
+  box-shadow: 0 4px 20px rgba(191, 155, 81, 0.2);
+}
+
+.btn-increase:hover {
+  background: linear-gradient(135deg, #d4b06a 0%, #e0c07a 50%, #d4b06a 100%);
+  box-shadow: 0 6px 28px rgba(191, 155, 81, 0.35);
+}
+
+/* ─── Reset Button ─── */
+.btn-reset {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  border: 1px solid rgba(191, 155, 81, 0.25);
+}
+
+.btn-reset:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(191, 155, 81, 0.45);
+  box-shadow: 0 4px 20px rgba(191, 155, 81, 0.1);
+}
+
+/* ─── Decrease Button ─── */
+.btn-decrease {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-decrease:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ─── Footer ─── */
+.footer {
+  position: absolute;
+  bottom: 32px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.15);
+  text-transform: uppercase;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 520px) {
+  .card {
+    width: 100%;
+    max-width: calc(100vw - 32px);
+    padding: 36px 24px 32px;
+    border-radius: 22px;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+
+  .counter-value {
+    font-size: 72px;
+  }
+
+  .button-group {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1 1 calc(50% - 5px);
+    min-width: 0;
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+
+  .btn-reset {
+    flex: 1 1 100%;
+  }
+
+  .footer {
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .counter-value {
+    font-size: 56px;
+  }
+
+  .card {
+    padding: 28px 18px 24px;
+  }
+}

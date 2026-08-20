@@ -1,0 +1,558 @@
+/* ═══════════════════════════════════════════
+   SMART COUNTER — Premium Luxury UI
+   ═══════════════════════════════════════════ */
+
+/* ─── Background ─── */
+.luxury-bg {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 20px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, #111833 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, #0d1225 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, #0f1628 0%, transparent 60%),
+    #080b16;
+}
+
+/* ─── Ambient Gold Glow ─── */
+.ambient-glow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(191, 155, 81, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  transition: background 0.8s ease;
+}
+
+.luxury-bg:hover .ambient-glow {
+  background: radial-gradient(circle, rgba(191, 155, 81, 0.1) 0%, transparent 70%);
+}
+
+/* ─── Card ─── */
+.card {
+  position: relative;
+  width: 480px;
+  max-width: 100%;
+  padding: 44px 36px 36px;
+  border-radius: 28px;
+  background: rgba(14, 18, 36, 0.65);
+  border: 1px solid rgba(191, 155, 81, 0.16);
+  box-shadow:
+    0 8px 48px rgba(0, 0, 0, 0.45),
+    0 0 80px rgba(191, 155, 81, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  text-align: center;
+  animation: cardIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ─── Card Text ─── */
+.card-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: rgba(191, 155, 81, 0.65);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.card-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.2px;
+  margin-bottom: 32px;
+}
+
+/* ─── Counter Display ─── */
+.counter-section {
+  margin-bottom: 28px;
+}
+
+.counter-display-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  color: rgba(191, 155, 81, 0.45);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.counter-value {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 88px;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: 4px;
+  line-height: 1.1;
+  text-shadow: 0 0 40px rgba(191, 155, 81, 0.14);
+  animation: valuePop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes valuePop {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.limit-msg {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: rgba(191, 155, 81, 0.7);
+}
+
+/* ─── Main Button Group ─── */
+.button-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+/* ─── Base Button ─── */
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 20px;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+  position: relative;
+  outline: none;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0px) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ─── Increase Button ─── */
+.btn-increase {
+  background: linear-gradient(135deg, #bf9b51 0%, #d4b06a 50%, #bf9b51 100%);
+  color: #0a0e1a;
+  box-shadow: 0 4px 18px rgba(191, 155, 81, 0.18);
+}
+
+.btn-increase:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d4b06a 0%, #e0c07a 50%, #d4b06a 100%);
+  box-shadow: 0 6px 28px rgba(191, 155, 81, 0.32);
+}
+
+/* ─── Reset Button ─── */
+.btn-reset {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  border: 1px solid rgba(191, 155, 81, 0.22);
+}
+
+.btn-reset:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(191, 155, 81, 0.42);
+  box-shadow: 0 4px 18px rgba(191, 155, 81, 0.08);
+}
+
+/* ─── Decrease Button ─── */
+.btn-decrease {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-decrease:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* ─── Sections ─── */
+.section {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: rgba(191, 155, 81, 0.45);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ─── Step Value ─── */
+.step-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.step-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  width: 60px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.step-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.step-btn.active {
+  background: rgba(191, 155, 81, 0.15);
+  border-color: rgba(191, 155, 81, 0.4);
+  color: #bf9b51;
+  box-shadow: 0 0 16px rgba(191, 155, 81, 0.1);
+}
+
+.step-btn:active {
+  transform: scale(0.95);
+}
+
+/* ─── Limit Settings ─── */
+.limit-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.limit-field {
+  flex: 1;
+}
+
+.limit-field .section-title {
+  margin-bottom: 8px;
+}
+
+.limit-input {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  padding: 0 14px;
+  text-align: center;
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  -moz-appearance: textfield;
+}
+
+.limit-input::-webkit-inner-spin-button,
+.limit-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.limit-input:focus {
+  border-color: rgba(191, 155, 81, 0.4);
+  box-shadow: 0 0 16px rgba(191, 155, 81, 0.08);
+}
+
+.error-msg {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(220, 120, 100, 0.85);
+  margin-bottom: 10px;
+}
+
+.btn-apply {
+  background: rgba(191, 155, 81, 0.12);
+  color: #bf9b51;
+  border: 1px solid rgba(191, 155, 81, 0.25);
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.btn-apply:hover:not(:disabled) {
+  background: rgba(191, 155, 81, 0.2);
+  border-color: rgba(191, 155, 81, 0.45);
+  box-shadow: 0 4px 16px rgba(191, 155, 81, 0.12);
+}
+
+/* ─── Statistics ─── */
+.stats-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  flex: 1;
+  padding: 16px 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stat-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: rgba(191, 155, 81, 0.4);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* ─── Saved Status ─── */
+.saved-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.5px;
+}
+
+.saved-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(120, 180, 120, 0.7);
+}
+
+/* ─── Keyboard Shortcuts ─── */
+.shortcuts {
+  margin-bottom: 20px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.shortcuts-title {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.shortcut-row:last-child {
+  margin-bottom: 0;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ─── Clear Data Button ─── */
+.btn-clear {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  margin-bottom: 24px;
+}
+
+.btn-clear:hover:not(:disabled) {
+  color: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ─── Footer ─── */
+.footer {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.13);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 520px) {
+  .luxury-bg {
+    padding: 24px 16px;
+  }
+
+  .card {
+    padding: 32px 22px 28px;
+    border-radius: 22px;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+
+  .card-subtitle {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .counter-value {
+    font-size: 64px;
+  }
+
+  .button-group {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .btn-reset {
+    flex: 1 1 100%;
+  }
+
+  .limit-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stats-section {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px 4px;
+  }
+
+  .stat-value {
+    font-size: 18px;
+  }
+
+  .step-btn {
+    width: 56px;
+    height: 38px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .counter-value {
+    font-size: 52px;
+  }
+
+  .card {
+    padding: 24px 16px 20px;
+  }
+
+  .stat-value {
+    font-size: 16px;
+  }
+
+  .stat-label {
+    font-size: 8px;
+  }
+
+  .step-btn {
+    width: 50px;
+    height: 36px;
+  }
+}
